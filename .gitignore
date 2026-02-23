@@ -1,0 +1,18 @@
+# Backend
+backend/node_modules/
+backend/.env
+backend/*.log
+extension/icons
+
+# System files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# IDE
+.vscode/
+.idea/
+
+notes.txt
+summary.txt
