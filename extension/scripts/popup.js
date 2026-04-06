@@ -1,8 +1,10 @@
 // popup.js — V2 with tone, length, custom instructions
 
 // ─── CONFIG ───────────────────────────────────────────────
-const BACKEND_URL = "YOUR_BACKEND_URL_HERE"; // Replace with your actual backend URL
-const EXTENSION_SECRET = "YOUR_EXTENSION_SECRET_HERE"; // Replace with your actual secret
+const BACKEND_URL =
+  "https://easyreach-backend-757875681783.us-central1.run.app"; // Replace with your actual backend URL
+const EXTENSION_SECRET =
+  "6e8313796a2b54871726687a511d0f5c82daaceed5ca8e52ecc521295047eb43"; // Replace with your actual secret
 
 async function apiFetch(path, body) {
   const res = await fetch(BACKEND_URL + path, {

@@ -1,236 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html>
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>EasyReach</title>
-    <link rel="stylesheet" href="styles/popup.css" />
+    <title>Extension Discontinued</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 16px;
+        width: 300px;
+      }
+      a {
+        color: #1a73e8;
+      }
+    </style>
   </head>
   <body>
-    <!-- SCREEN 1: Initial Setup - CV + Preferences -->
-    <div id="screen-setup" class="screen hidden">
-      <div class="logo">🎯 EasyReach</div>
-      <p class="subtitle">
-        Upload your CV once. Get personalized outreach messages everywhere.
-      </p>
-
-      <div class="upload-area" id="upload-area">
-        <span class="upload-icon">📄</span>
-        <p>Click to upload your CV</p>
-        <p class="upload-hint">PDF or TXT, max 5MB</p>
-        <input type="file" id="cv-upload" accept=".pdf,.txt" hidden />
-      </div>
-      <div id="upload-status" class="status hidden"></div>
-
-      <div class="preferences-section" id="initial-preferences">
-        <p class="section-title">Set your default preferences</p>
-        <div class="pref-row">
-          <label>Tone</label>
-          <select id="initial-tone">
-            <option value="casual">Casual</option>
-            <option value="professional" selected>Professional</option>
-            <option value="enthusiastic">Enthusiastic</option>
-          </select>
-        </div>
-        <div class="pref-row">
-          <label>Length</label>
-          <select id="initial-length">
-            <option value="short">Short (2 paragraphs)</option>
-            <option value="medium" selected>Medium (3-4 paragraphs)</option>
-            <option value="long">Long (5+ paragraphs)</option>
-          </select>
-        </div>
-      </div>
-
-      <button class="btn-primary" id="btn-save-cv" disabled>
-        Save & Continue
-      </button>
-    </div>
-
-    <!-- SCREEN 2: Main screen -->
-    <div id="screen-main" class="screen hidden">
-      <div class="header">
-        <div class="logo-small">🎯 EasyReach</div>
-        <button class="btn-icon" id="btn-settings">⚙️</button>
-      </div>
-
-      <div class="cv-badge" id="cv-badge">✅ CV loaded</div>
-
-      <p class="instruction">What do you want to generate?</p>
-
-      <div class="option-grid">
-        <button class="option-card" data-type="email">
-          <span class="option-icon">📧</span>
-          <span class="option-label">Email</span>
-          <span class="option-desc"
-            >Subject + body + email addresses found</span
-          >
-        </button>
-        <button class="option-card" data-type="linkedin">
-          <span class="option-icon">💼</span>
-          <span class="option-label">LinkedIn DM</span>
-          <span class="option-desc">Short connection request message</span>
-        </button>
-        <button class="option-card" data-type="followup">
-          <span class="option-icon">🔁</span>
-          <span class="option-label">Follow-up</span>
-          <span class="option-desc">For when you've already reached out</span>
-        </button>
-      </div>
-
-      <div id="generating-state" class="hidden">
-        <div class="spinner"></div>
-        <p class="generating-text">Generating your message...</p>
-      </div>
-    </div>
-
-    <!-- SCREEN 3: Custom Instructions (before generating) -->
-    <div id="screen-instructions" class="screen hidden">
-      <div class="header">
-        <button class="btn-link" id="btn-back-from-instructions">← Back</button>
-        <div class="logo-small">🎯 EasyReach</div>
-      </div>
-
-      <p class="instruction">
-        Customize your <span id="selected-type-label"></span>
-      </p>
-
-      <div class="field-group">
-        <label>Additional instructions (optional)</label>
-        <textarea
-          id="custom-instructions"
-          rows="3"
-          placeholder="E.g., Mention my CGPA prominently"
-        ></textarea>
-      </div>
-
-      <div class="remember-options">
-        <label class="radio-label">
-          <input type="radio" name="remember" value="none" checked />
-          <span>Don't remember</span>
-        </label>
-        <label class="radio-label">
-          <input type="radio" name="remember" value="combo" />
-          <span>Remember for this combo (<span id="combo-label"></span>)</span>
-        </label>
-        <label class="radio-label">
-          <input type="radio" name="remember" value="global" />
-          <span>Remember for all messages</span>
-        </label>
-      </div>
-
-      <button class="btn-primary" id="btn-generate">Generate Message</button>
-
-      <div id="generating-state-2" class="hidden">
-        <div class="spinner"></div>
-        <p class="generating-text">Generating your message...</p>
-      </div>
-    </div>
-
-    <!-- SCREEN 4: Result screen -->
-    <div id="screen-result" class="screen hidden">
-      <div class="header">
-        <button class="btn-link" id="btn-back">← Back</button>
-        <div class="logo-small">🎯 EasyReach</div>
-      </div>
-
-      <div id="email-extras" class="hidden">
-        <div class="field-group">
-          <label>Subject Line</label>
-          <div class="copyable-field" id="result-subject"></div>
-          <button class="btn-copy-small" data-target="result-subject">
-            Copy
-          </button>
-        </div>
-        <div class="field-group" id="emails-found-group">
-          <label>📬 Email addresses found on page</label>
-          <div id="emails-found" class="emails-list"></div>
-        </div>
-      </div>
-
-      <div class="field-group">
-        <label id="message-label">Message</label>
-        <textarea id="result-message" rows="10" readonly></textarea>
-      </div>
-
-      <div class="action-row">
-        <button class="btn-primary" id="btn-copy-message">
-          📋 Copy Message
-        </button>
-        <button class="btn-secondary" id="btn-regenerate">↺ Regenerate</button>
-      </div>
-
-      <div id="copy-toast" class="toast hidden">Copied to clipboard!</div>
-    </div>
-
-    <!-- MODAL: Settings -->
-    <div id="modal-settings" class="modal hidden">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h3>⚙️ Settings</h3>
-          <button class="btn-close" id="btn-close-settings">×</button>
-        </div>
-
-        <div class="modal-body">
-          <!-- CV Section -->
-          <div class="settings-section">
-            <h4>📄 CV</h4>
-            <div class="cv-info" id="settings-cv-info">
-              ✅ Currently loaded: <span id="cv-filename">resume.pdf</span>
-            </div>
-            <button class="btn-secondary-small" id="btn-change-cv-settings">
-              Change CV
-            </button>
-            <input
-              type="file"
-              id="cv-upload-settings"
-              accept=".pdf,.txt"
-              hidden
-            />
-          </div>
-
-          <div class="divider"></div>
-
-          <!-- Preferences Section -->
-          <div class="settings-section">
-            <h4>🎨 Default Preferences</h4>
-            <div class="pref-row">
-              <label>Tone</label>
-              <select id="settings-tone">
-                <option value="casual">Casual</option>
-                <option value="professional">Professional</option>
-                <option value="enthusiastic">Enthusiastic</option>
-              </select>
-            </div>
-            <div class="pref-row">
-              <label>Length</label>
-              <select id="settings-length">
-                <option value="short">Short (2 paragraphs)</option>
-                <option value="medium">Medium (3-4 paragraphs)</option>
-                <option value="long">Long (5+ paragraphs)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="divider"></div>
-
-          <!-- Saved Instructions Section -->
-          <div class="settings-section">
-            <h4>📝 Saved Custom Instructions</h4>
-            <div id="saved-instructions-list">
-              <!-- Dynamically populated -->
-            </div>
-          </div>
-        </div>
-
-        <div class="modal-footer">
-          <button class="btn-primary" id="btn-save-settings">
-            Save All Changes
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <script src="scripts/popup.js"></script>
+    <h2>Extension Discontinued</h2>
+    <p>
+      Due to billing constraints, I am unable to continue running this extension
+      for free as a student.
+    </p>
+    <p>
+      You can still use it by setting up your own API key and following the code
+      in the repo:
+    </p>
+    <p>
+      <a href="https://github.com/lipikapande/EasyReach" target="_blank">
+        GitHub Repository
+      </a>
+    </p>
   </body>
 </html>
