@@ -438,27 +438,4 @@ chrome://extensions
 
 ---
 
-## Future Enhancements
 
-- Multi-resume support
-- ATS compatibility analysis
-- Cover letter generation
-- Application tracking dashboard
-- Gmail integration
-- LinkedIn automation
-- Multi-provider LLM support
-- Vector-based profile memory
-
----
-
-## Technical Highlights
-
-- Built using Chrome Extension Manifest V3
-- Structured resume parsing using Gemini
-- Dynamic prompt engineering framework
-- DOM-based job description extraction
-- Automatic recruiter email discovery
-- Secure backend with rate limiting and origin validation
-- Persistent user preference management
-- Dockerized deployment architecture
-- Cloud-native backend deployment
